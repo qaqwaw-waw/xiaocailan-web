@@ -1,0 +1,4 @@
+.shots/
+.e2e-profile/
+runtime/
+*.log

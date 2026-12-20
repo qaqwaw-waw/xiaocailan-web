@@ -12,6 +12,7 @@ const BASE = process.env.E2E_URL || "http://127.0.0.1:5180/";
 const SHOTS = process.env.SHOTS_DIR || join(WEB, ".shots");
 const PROFILE = join(WEB, ".e2e-profile");
 const PORT = Number(process.env.E2E_PORT || 9236);
+const PROXY = process.env.E2E_PROXY || "";
 const EDGE_CANDIDATES = [
   process.env.EDGE_PATH,
   "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
@@ -41,6 +42,7 @@ const child = spawn(browserPath, [
   "--no-default-browser-check",
   "--disable-gpu",
   "--hide-scrollbars",
+  ...(PROXY ? [`--proxy-server=${PROXY}`] : []),
   "--window-size=390,860",
   "about:blank"
 ], { stdio: "ignore" });
